@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: **10 October 2026**, version **0.10.4**.
+Last updated: **12 October 2026**, version **0.12.3**.
 
 This page separates what has been proven on a real Raspberry Pi from what has only been written and unit-tested. The difference matters: every test in this project runs against stand-in programs, so a green suite proves the logic and says nothing about the hardware.
 
@@ -13,7 +13,8 @@ One Raspberry Pi 3B, outdoors, on Wi-Fi, with an R820T dongle.
 | Install and the menus | Run end to end on a Pi 3B |
 | readsb + the wall | Running continuously; the split-flap look is the one in daily use |
 | Feeding ADSB Exchange | Feed received and confirmed |
-| Gain tuning | `zenithboard gain check` reads real statistics; settled at **48.0 dB**, 4–5 % strong messages at rush hour |
+| Gain tuning | `zenithboard gain check` reads real statistics; settled at **48.0 dB** |
+| The 24-hour gain log | A full day recorded, 96 measurements, nothing lost and nothing overrun. See [Gain tuning](Gain-tuning) |
 | Aircraft photos | Real photos from Planespotters on the wall |
 | The Wi-Fi menu | The Pi is on Wi-Fi, joined through the menu |
 | Feeding FlightAware and Flightradar24 | Both feeding; FlightAware's coverage chart confirms it |
@@ -21,8 +22,10 @@ One Raspberry Pi 3B, outdoors, on Wi-Fi, with an R820T dongle.
 | Route lookups | Working against adsbdb. The wrong answers it produced are what led to the plausibility filter and the hexdb second opinion in 0.9.2 |
 | Reliability menu | All four options turned on and left on |
 | Hardware watchdog | Installed and surviving reboots |
-| Network watchdog | Did real work: three network restarts, each about three hours apart, no reboot loop |
+| Network watchdog | Did real work on a real outage and diagnosed it: three network restarts three hours apart, no reboot loop, and its log named the cause |
 | Persistent logs | Working, after one `sudo journalctl --flush` the first time |
+| The systemd sandbox | The wall server runs inside it; `systemd-analyze security` gives 1.3 (OK) |
+| Signed updates | Checked against GitHub's current key, silent once confirmed |
 | `zenithboard health` | Reports power, temperature, memory, card and the previous boot correctly |
 
 ## Written and unit-tested, not yet run for real
@@ -50,6 +53,10 @@ Short notes from the Pi that is actually outside. Kept because the second time s
 
 | When | What happened |
 |---|---|
-| 9 October 2026, 01:00 | Wi-Fi lost. The network watchdog restarted the network; the Pi recovered on its own without anyone touching it. Three restarts that night, three hours apart. Cause still open: the router's own schedule, a weak signal, or cold and damp on an outdoor install (about 6 °C). This is what added the Wi-Fi diagnostic lines in 0.10.2 |
+| 12 October 2026, evening | Security pass, all on the real Pi: the wall server's sandbox scores **1.3** in `systemd-analyze security` and the service runs normally inside it. The first signed-update checks found two bugs of their own — a download folder deleted before use (`curl: (23)`, fixed in 0.12.1) and only GitHub's expired key being recorded, so every update asked again (fixed in 0.12.3). After that, updates install silently. CodeQL's first run found a real header-injection path (fixed in 0.12.1/0.12.2); two deliberate file permissions were dismissed as *Won't fix* with the reason written down |
+| 12 October 2026 | The new monthly link check found, on its first run, that `readsb-uninstall.sh` has not existed upstream for some time: removing readsb had been doing nothing at all. It now refuses out loud and prints the manual commands (0.11.2) |
+| 11 October 2026 | First full day of the gain log: 96 measurements at 48.0 dB, median 2.83 % strong messages, range 271–336 km, 65 million messages. Four quarter hours went over 5 %, and the two before dawn turned out to be an artefact of low traffic rather than overload — the finding that a quiet hour cannot judge the gain in either direction |
+| 10 October 2026 | **Cause found: the Wi-Fi extender had a schedule turning it off from 02:00 to 06:00.** Nothing wrong with the Pi, the signal or the weather. Schedule removed; the night of the 10th is clean from end to end |
+| 9 October 2026, 01:00 | Wi-Fi lost. The network watchdog restarted the network and the Pi recovered on its own, nobody touching it. Three restarts that night, three hours apart — the gap rule working, not three faults. The diagnostic lines added in 0.10.2 are what identified it: the saved network invisible while other networks were still in range, which points at the access point rather than at the Pi |
 | 8 October 2026 | Gain walked up and down the real R820T steps. 48.0 dB gives 4–5 % strong messages at rush hour, inside the 1–5 % guideline. Left there |
 | October 2026 | A TV browser's top bar covered the settings gear. Moved to the bottom-right corner in 0.10.3 |

@@ -25,7 +25,7 @@ Run the whole set before pushing. It takes well under a minute, and the shell te
 | `test_aircraft.py` | Reading `aircraft.json`, merging 1090 MHz with UAT |
 | `test_acars.py` | The ingester: filtering, storing, retention |
 | `test_update_types.py` | The monthly aircraft-type refresh |
-| `test_gain.sh` | The real gain steps, editing `RECEIVER_OPTIONS`, reading `stats.json`, the advice |
+| `test_gain.sh` | The real gain steps, editing `RECEIVER_OPTIONS`, reading `stats.json`, the advice, the 24-hour log and its pruning |
 | `test_reliability.sh` | Both watchdogs, the netwatch decisions, the Wi-Fi diagnosis and reset, the health screen |
 | `test_network.sh` | Fixed address and DHCP |
 | `test_wifi.sh` | Radio, country, scan, connect, forget |
@@ -37,6 +37,8 @@ Run the whole set before pushing. It takes well under a minute, and the shell te
 | `test_format.js` | Formatting and unit conversion on the wall |
 | `test_shapes.js`, `test_scene.js`, `test_flap.js` | Silhouettes, the animated scene, the split-flap board |
 | `test_layout.js` | The settings gear clears the photo and the silhouette on 15 screen sizes |
+| `test_update_verify.sh` | The update's signature check: the whole decision table, real expired and current gpg keys, the one-time question for older installs, and that the private download folder outlives the sub-shell that asked for it |
+| `test_docs.sh` | Every command the program accepts, and every line of its help, appears on the [Command reference](Command-reference) page |
 
 ## The two patterns
 
@@ -60,6 +62,10 @@ PATH="$STUB_DIR:$PATH"
 Copy the nearest existing file; they all share a shape. A shell test sets up a temporary directory and its stubs, sources the module, runs a case, compares against an expected string, and counts failures. Keep each case's name on the same line as its command — a missing space there produces an unbound-variable error that looks like a bug in the module rather than in the test.
 
 Then add the file to `.github/workflows/ci.yml`. It is a list, not a glob, on purpose: a new test is visible in the diff.
+
+## What else runs in CI
+
+Beyond the suite: **CodeQL** (Python and JavaScript, on every pull request and weekly), and a **monthly check of the pinned download addresses** (`tools/check-links.sh`, which you can also run by hand) that opens an issue when a provider moves a file. The reasoning behind those, and the tools deliberately not used, is on the [Security](Security) page.
 
 ## A note on shellcheck
 
