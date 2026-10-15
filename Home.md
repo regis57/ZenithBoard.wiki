@@ -2,7 +2,7 @@
 
 A Raspberry Pi that listens to the aircraft overhead and shows them on a tablet or a TV as a dot-matrix wall or an airport split-flap board. It can also feed what it hears to ADSB Exchange, FlightAware, Flightradar24 and Plane Finder, and collect ACARS messages.
 
-Current version: **0.12.4** · Licence: **GPL-3.0-or-later** · [Repository](https://github.com/regis57/ZenithBoard)
+Current version: **0.16.2** · Licence: **GPL-3.0-or-later** · [Repository](https://github.com/regis57/ZenithBoard)
 
 ## Installing it
 
@@ -22,6 +22,7 @@ Installation, the menus and every setting are in the [README](https://github.com
 
 ## Running it
 
+* **[When a provider changes something](Providers)** — what happens when FlightAware, ADSB Exchange, Flightradar24 or Plane Finder move a file or change a key, and what to do.
 * **[Routes, photos and data](Routes-photos-and-data)** — the outside services, the caches, and what happens when they are down.
 * **[Reliability and diagnostics](Reliability-and-diagnostics)** — the watchdogs, the health screen, and how to read a bad night.
 * **[Gain tuning](Gain-tuning)** — getting the dongle's gain right.
@@ -30,6 +31,7 @@ Installation, the menus and every setting are in the [README](https://github.com
 
 * **[Code tour](Code-tour)** — a map of the modules and the systemd units.
 * **[Testing](Testing)** — the test suite and the two patterns it is built on.
+* **[Statistics](Statistics)** — messages per hour, the farthest aircraft, aircraft per day; off by default.
 * **[Release process](Release-process)** — versions, changelog, and how a change reaches a Pi.
 * **[Contributing](Contributing)** — how to propose a change, and the house style.
 * **[Security](Security)** — what is exposed, what is checked, what is trusted.
