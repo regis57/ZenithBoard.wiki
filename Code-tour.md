@@ -32,6 +32,9 @@ docs/wiki/              the source of this wiki
 | `flightinfo.sh` | Installing and configuring the wall |
 | `gain.sh` | The gain steps, reading `stats.json`, the advice, the 24-hour log, the menu |
 | `reliability.sh` | Both watchdogs, persistent logs, the health screen |
+| `patches.sh` | Debian security fixes by themselves: the one apt rule it writes, and taking it back |
+| `security.sh` | `zenithboard security`: reads the running Pi, one line per fact, each WARN with its fix |
+| `stats.sh` | The 15-minute statistics sample, the day files of aircraft seen, pruning, and the terminal view with its sparkline |
 | `network.sh` | Fixed address, DHCP, `net status` |
 | `wifi.sh` | Radio, country, scan, connect, forget, the boot-time re-apply |
 | `ddns.sh` | DuckDNS, No-IP, FreeDNS |
@@ -61,6 +64,8 @@ One file, read top to bottom in four parts:
 | `flap.js` | The split-flap board: the letter drum and the rolling animation |
 | `scene.js` | The animated sky scene and the side views, used when there is no photo |
 | `shapes.js` | Aircraft seen from above, drawn as dots |
+| `flags.js` | Registration prefix to country, maker to country, and the flags themselves at 11 x 7 dots. No manufacturer mark is ever drawn |
+| `stats.html`, `stats.css`, `stats.js` | The `/stats` page: four headline numbers and three charts from `/api/stats`, one series each, following the device's light or dark setting |
 | `font5x7.js`, `format.js` | The dot font, and formatting numbers in metric or imperial units |
 
 The constants at the top of `app.js` — `GW`, `GH`, `SIL_BOX`, `PHOTO_BOX` — are the layout. Change one and `tests/test_layout.js` will tell you whether the settings gear still fits. See [The wall](The-wall).
