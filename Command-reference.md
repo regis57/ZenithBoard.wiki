@@ -24,16 +24,19 @@ Every `zenithboard` command, grouped by what you are trying to do. `zenithboard`
 | `zenithboard units metric` · `imperial` | yes | km, km/h, m — or miles, knots, feet |
 | `zenithboard radius N` | yes | How far around the antenna aircraft are shown: 1, 2, 5, 10, 15, 30 or 50, in your unit |
 | `zenithboard location LAT LON [ALT_M]` | yes | Move the antenna. Writes the position **everywhere** it is stored (ZenithBoard, the decoder, the feeders) and tells you which websites to update by hand |
-| `zenithboard color amber` · `green` · `red` · `white` | yes | Dot colour of every wall |
+| `zenithboard color amber` · `green` · `red` · `white` · `turquoise` · `blue` | yes | Dot colour of every wall |
 | `zenithboard mode dots` · `flap` | yes | Dot matrix, or the airport split-flap board. Without an argument: shows the current one |
-| `zenithboard cycle SECONDS` | yes | How long each aircraft stays on screen |
+| `zenithboard cycle SECONDS` | yes | How long each aircraft stays on screen (14 by default) |
+| `zenithboard stats` | | Today, yesterday, the 30-day average and best, and messages per hour as a sparkline. See [Statistics](Statistics) |
+| `zenithboard stats on` · `off` · `status` | yes | Collect a sample every 15 minutes (off by default). `off` keeps the files |
+| `zenithboard stats csv` · `clear` | yes for clear | The raw samples as CSV; empty them |
 | `zenithboard photos on` · `off` | yes | Aircraft photos from Planespotters. Off: the animated sky scene instead |
 | `zenithboard photos test [HEX]` | | Can this Pi reach Planespotters? One real request, and the answer |
 | `zenithboard routes on` · `off` | yes | Origin and destination, looked up by callsign. Off: no callsign leaves the Pi |
 | `zenithboard routes test [CALLSIGN]` | | Can this Pi reach adsbdb.com? One real route lookup, and the answer |
 | `zenithboard config-set PORT 8090` | yes | Change the wall's port (or any other setting by name; prefer the dedicated commands, they check what you type) |
 
-A tablet can override the colour, look, units, radius and cycle for itself, with the gear or a link such as `?mode=flap&theme=green`. See [The wall](The-wall).
+A tablet can override the colour, look, units, radius, cycle and flags for itself, with the gear or a link such as `?mode=flap&theme=green&flags=0`. See [The wall](The-wall).
 
 ## The receiver
 
@@ -107,11 +110,20 @@ All three are off until you turn them on. How they decide, and how to read a bad
 
 ## Security and trust
 
-Not commands of their own, but the things you may need to do by hand. The reasoning is on [Security](Security).
+The reasoning is on [Security](Security).
+
+| Command | sudo | What it does |
+|---|---|---|
+| `zenithboard security` | | One screen of what this Pi does right now: who may read the wall, whether updates are verified, Grafana's password, SSH, open ports, the service sandboxes, the secret files. Each WARN says how to fix it. Exit status 1 when there is one |
+| `zenithboard patches on` · `off` · `status` | yes | Debian's security fixes installed by themselves, once a day, from the Debian security channel only: the feeders are left to `zenithboard update` and the Pi is never rebooted. `off` puts things back as they were |
+| `zenithboard acars password` · `new` · `set` | yes | The Grafana admin password ZenithBoard set (ACARS only): show it, draw a new one, or type your own. Kept root-only in `/etc/zenithboard/grafana.pass` |
+| `zenithboard config-set ALLOW_FROM private` · `any` · `10.8.0.0/24,…` | yes | Who may read the wall: home networks only (the default), anyone, or the networks listed. See [Security](Security) |
+
+And the things you may need to do by hand:
 
 | What | How | What it is for |
 |---|---|---|
-| See what the sandbox allows | `systemd-analyze security zenithboard-flightinfo` | A score from 0 (locked down) to 10. The wall server scores about 1.3 |
+| See what a sandbox allows | `systemd-analyze security zenithboard-flightinfo` | A score from 0 (locked down) to 10. The wall server scores about 1.3; every ZenithBoard service is under 4.5 |
 | See which signing keys this Pi trusts | `sudo cat /var/lib/zenithboard/trust/signer.fpr` | One fingerprint per line |
 | Trust GitHub's keys again from scratch | `sudo rm /var/lib/zenithboard/trust/signer.fpr` | The next update shows the keys and asks |
 | Turn the update check off (fork, own branch) | `sudo zenithboard config-set UPDATE_VERIFY 0` | Your own commits are not signed by GitHub's key |
@@ -137,6 +149,7 @@ Listed so that nothing in `ps` or the journal is a mystery. Running them by hand
 | `zenithboard gain log run` | `zenithboard-gain-log.timer` | 15 minutes, if the gain log is on |
 | `zenithboard netwatch run` | `zenithboard-netwatch.timer` | 2 minutes, if the network watchdog is on |
 | `zenithboard logs auto-run` | `zenithboard-logs-clean.timer` | day, if automatic cleaning is on |
+| `zenithboard stats run` | `zenithboard-stats.timer` | 15 minutes, if statistics are on; runs as the `zenithboard` user |
 | `zenithboard ddns update` | `zenithboard-ddns.timer` | 5 minutes, if a name is set |
 | `zenithboard wifi apply` | `zenithboard-wifi.service` | boot |
 | `zenithboard update-components` | `zenithboard update` | update |
