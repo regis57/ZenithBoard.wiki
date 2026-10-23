@@ -56,7 +56,7 @@ for setting up, not for every visit: once a browser or a phone is signed in, it 
   `sudo zenithboard console pair`. Scan the code with the phone's camera within five minutes: the link works once and
   keeps the phone signed in as long as it opens the console once a month (a year at most). No password is needed. The code is drawn dark on its own white square with its
   margin, on the page and in the terminal (`qrencode`, when installed, is told both colours), so it scans on a black
-  background. Add the page to the home screen from Safari's *Share* menu to open it in one tap.
+  background. A QR code opens in the phone's browser, never inside an app added to the home screen: on an iPhone, sign in inside that app with the console password (see the table under *The console as an app*).
 * **A computer, signed in by a phone** (0.40.0, off by default, asked for by the owner):
   `sudo zenithboard console phone-signin on`, or *System → Signed in* in the console, or the menu. The computer's
   sign-in page then shows, under the password, a QR code and a four-digit code. Scan the QR code with a phone already
@@ -83,7 +83,7 @@ dots) and its own window. *System → The console as an app* says how, for the b
 
 | Where | How |
 |---|---|
-| iPhone, iPad (Safari) | Share → *Add to Home Screen*: full screen, its own icon. Sign in once more inside it (iOS keeps an app's cookies apart) |
+| iPhone, iPad (Safari) | Share → *Add to Home Screen*: full screen, its own icon. Sign in once more inside it **with the console password**: iOS keeps an app's cookies apart, and a QR code opens in Safari, not in the app. A phone paired by QR code only (no password) must have one chosen first: `sudo zenithboard console password` (0.53.8: the card and the pairing window used to tell it to add the page from Safari and say nothing of this) |
 | Android (Chrome) | ⋮ → *Add to Home screen* |
 | A computer | Chrome: ⋮ → *Cast, save, and share* → *Install page as app*. Edge: ⋯ → *Apps* → *Install this site as an app*. Safari on a Mac: *File* → *Add to Dock* |
 
@@ -201,7 +201,7 @@ when you do not need it. `zenithboard security` says it is on and checks the pas
 | **"Too many tries. Wait N seconds."** (failed QR codes count too) | 1. Wait, or 2. `sudo systemctl restart zenithboard-flightinfo` (the count lives in the wall's memory; signed-in sessions survive the restart) |
 | **Phone lost, or a browser you do not know in *Signed in*** | 1. `sudo zenithboard console signout` (every browser and phone out at once). 2. `sudo zenithboard console password` if the password may be known. 3. Pair your phone again: `sudo zenithboard console pair` |
 | **The page says the console is off** | `sudo zenithboard console on` |
-| **403 "home network only" or "open it by the Pi's address"** | 1. Open it as `http://192.168.x.x:8080/console` (the Pi's address: `hostname -I`), from a device on the home network. 2. By a name of your own (not `*.local`): `sudo zenithboard config-set CONSOLE_HOSTS your.name`. 3. A VPN whose addresses are not private (Tailscale's 100.64/10) is refused by design: use SSH through it instead. A narrower `ALLOW_FROM` applies too (`zenithboard config`) |
+| **403 "home network only" or "open it by the Pi's address"** | 1. Open it as `http://192.168.x.x:8080/console` (the Pi's address: `hostname -I`), from a device on the home network. 2. By a name of your own (not `*.local`): `sudo zenithboard config-set CONSOLE_HOSTS your.name`. 3. A VPN whose addresses are not private (Tailscale's 100.64/10) is refused until you say so: `sudo zenithboard tailscale console on` (0.46.0; off by default), or SSH through it. A narrower `ALLOW_FROM` applies too (`zenithboard config`) |
 | **A change stays *queued*** behind another (*Queued: … runs first*) | Normal: one change at a time. Wait for the one running (its output: *Activity*). To give up on it: see *A change stays running* |
 | **A change stays *queued*** with nothing running (the page warns after 20 s) | The helper is not running. 1. `sudo zenithboard console status` (Helper: active?). 2. `sudo zenithboard console on` (reinstalls it). 3. Still queued: `journalctl -u zenithboard-console -n 50` and `systemctl status zenithboard-console.path` |
 | **A change stays *running*** | 1. Look at what it prints: *Activity*, or `sudo ls -t /var/lib/zenithboard/console/out/ \| head`, then `sudo cat` the newest `.log`. An update or graphs1090 can take minutes. 2. To stop it: `sudo systemctl stop zenithboard-console.service` |
