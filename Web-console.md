@@ -28,7 +28,7 @@ user not existing yet); `console password` works already.
 Or the menu: *7 Options → 4 Web console*, or the end of *Start here*. On a new card, the whole way from the SD card to here: [Fresh install](Fresh-install).
 
 **The first steps** open the first time you sign in, nine short screens (0.41.0): what this Pi is and feeds, where
-the antenna is (checked as you type), the wall, the networks (read only, each with its page), what to collect, what
+the antenna is (checked when you press Next), the wall, the networks (read only, each with its page), what to collect, what
 keeps it running, the Bluesky summaries, your phone, then a review that applies only what you changed, one command
 after the other. *Skip* leaves everything as it is. **They open again** from *System → First steps again*, from the
 *Finish setting up* card the overview shows while something is missing (no position, no decoder, statistics off, a
@@ -63,7 +63,8 @@ for setting up, not for every visit: once a browser or a phone is signed in, it 
   signed in to the console: the phone shows *Sign in Windows at 192.168.1.237?* and the same four digits; check them
   and say yes, and the computer is signed in, for a week (a day unused), no password typed. The QR code carries only
   the request's name; the computer keeps a secret of its own to collect its sign-in, so a photo of its screen signs
-  nobody in. A request is answered once and lasts two minutes; the page renews it a few times, then waits for a click.
+  nobody in. A request is answered once and lasts two minutes; the page renews it a few times, then shows *New code*
+  (0.54.8). In *System → Signed in* such a computer is listed *by the phone*.
   Refused on the phone: nothing happens. Every one is in *Activity → Sign-ins*.
 * **Signing out**: *Sign out* on the page; *System → Signed in* lists every browser and phone and signs any of them
   out; `sudo zenithboard console signout` signs everyone out, and so does choosing a new password.
@@ -148,6 +149,10 @@ Click one of the last jobs to read what it printed: it opens at the top of the d
   showed it (that one is already signed in), nor another device later. Each browser has its own sign-in: the password,
   or its own QR code.
 * **A computer can be signed in by a phone** (0.40.0, off by default): see below.
+* **Enter applies, and the summaries say when they cannot go out (0.54.8).** Enter in a field does what the button beside
+  it does. The Summaries card, and the first steps, say when no summary goes out (no Bluesky account, or posting off).
+  *Try a post* offers *The picture* only when it drew one; on an empty sky it says to try again when the wall shows an
+  aircraft nearby. Emptying *Your own templates* and saving asks first, like *Delete them all*.
 * **Forgotten password, full card, failed command, update (0.54.7).** The sign-in page says how to get a new password
   (`sudo zenithboard console password`: every browser and phone is signed out). The pairing window says the phone must be
   on the home Wi-Fi. A change that cannot be written because the card is full says so, with `zenithboard health`,
@@ -205,7 +210,7 @@ when you do not need it. `zenithboard security` says it is on and checks the pas
 | **Password forgotten** | 1. `sudo zenithboard console password` (choose a new one; everyone is signed out). 2. Sign in again |
 | **"This pairing code is used or out of date"**, with a fresh code | The wall could not write its console folder: it was started before `console on` made it, and its sandbox opens only folders present at its start (0.39.0, fixed in 0.39.2: `console on` restarts it, the code no longer depends on that write). 1. `sudo systemctl restart zenithboard-flightinfo`. 2. `sudo zenithboard console pair` again (a code works once, five minutes). The page also says it when the folder cannot be written |
 | **"Too many tries. Wait N seconds."** (failed QR codes count too) | 1. Wait, or 2. `sudo systemctl restart zenithboard-flightinfo` (the count lives in the wall's memory; signed-in sessions survive the restart) |
-| **Phone lost, or a browser you do not know in *Signed in*** | 1. `sudo zenithboard console signout` (every browser and phone out at once). 2. `sudo zenithboard console password` if the password may be known. 3. Pair your phone again: `sudo zenithboard console pair` |
+| **Phone lost, or a browser you do not know in *Signed in*** | From a browser still signed in: *System → Signed in*, *Sign out* beside that one, then *Sign out the others* (what it signed in, by a pairing or the phone's yes, goes too). Or over SSH: 1. `sudo zenithboard console signout` (every browser and phone out at once). 2. `sudo zenithboard console password` if the password may be known. 3. Pair your phone again: `sudo zenithboard console pair` |
 | **The page says the console is off** | `sudo zenithboard console on` |
 | **403 "home network only" or "open it by the Pi's address"** | 1. Open it as `http://192.168.x.x:8080/console` (the Pi's address: `hostname -I`), from a device on the home network. 2. By a name of your own (not `*.local`): `sudo zenithboard config-set CONSOLE_HOSTS your.name`. 3. A VPN whose addresses are not private (Tailscale's 100.64/10) is refused until you say so: `sudo zenithboard tailscale console on` (0.46.0; off by default), or SSH through it. A narrower `ALLOW_FROM` applies too (`zenithboard config`) |
 | **A change stays *queued*** behind another (*Queued: … runs first*) | Normal: one change at a time. Wait for the one running (its output: *Activity*). To give up on it: see *A change stays running* |
@@ -244,5 +249,6 @@ sudo zenithboard console pair        # the phone again (QR code)
 
 Built and previewed on 21 October 2026 against a stand-in for the `zenithboard` command (desktop and phone width,
 headless Chromium): the wizard, every section, Activity, the QR code. The request checks, the sessions, the pairing
-and the helper are covered by `tests/test_console.py` and `tests/test_console.sh`. **Not yet run on the reference Pi**:
-the systemd path unit, the helper as root, a real update from the page. See [Project status](Project-status).
+and the helper are covered by `tests/test_console.py` and `tests/test_console.sh`. In use on the reference Pi since
+21 October 2026: the systemd path unit and the helper as root (graphs1090 installed from the page), an iPhone paired by
+QR code, a backup downloaded. **Not yet seen there**: a real update from the page. See [Project status](Project-status).
