@@ -41,7 +41,7 @@ In its order, each step skipped when it is done already:
    | Wi-Fi hardening | Reconnects without end, no power saving (only when on Wi-Fi) |
 
 5. **The web console**: its password (10 characters at least, asked twice), then its address. You finish in your
-   browser: its first steps check what is left, *System → Pair a phone*. Bluesky, if you post, is set up here in
+   browser: its first steps check what is left, *System → Signed in → Pair a phone*. Bluesky, if you post, is set up here in
    *7 Options* (it asks for an app password, which never goes through a web page).
 
 Once everything is done, the entry says *all done: check it again*.
@@ -160,6 +160,11 @@ everything (a typed word), and the settings file alone. [Moving to a new card](M
 Statistics ([Statistics](Statistics)), graphs1090 and its look, Bluesky ([Social sharing](Social-sharing)), the web
 console ([Web console](Web-console), its entry *7* the language of the web pages). Each is off until switched on, graphs1090's look excepted: ZenithBoard's by
 default, graphs1090's own with `sudo zenithboard graphs look original`.
+
+*3 Bluesky* (0.54.9, seven entries and Return, like the console's Sharing page): *1* switch sharing on or off, *2* the
+account (set up, change, or remove after typing `remove`, and its status), *3* words and rules, *4* how a post looks
+(picture, words, language by name, your own templates, photo link, town names), *5* summaries, *6* try it or post now,
+*7* status.
 
 ## Where did an entry go? (before 0.44.0)
 
