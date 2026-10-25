@@ -27,7 +27,7 @@ Every `zenithboard` command, grouped by what you are trying to do. `zenithboard`
 | `zenithboard location LAT LON [ALT_M]` | yes | Move the antenna. Writes the position **everywhere** it is stored (ZenithBoard, the decoder, the feeders) and tells you which websites to update by hand |
 | `zenithboard color amber` · `green` · `red` · `white` · `turquoise` | yes | Dot colour of every wall (the dark blue was taken out in 0.23.0) |
 | `zenithboard mode dots` · `flap` | yes | Dot matrix, or the airport split-flap board. Without an argument: shows the current one |
-| `zenithboard cycle SECONDS` | yes | How long each aircraft stays on screen (14 by default) |
+| `zenithboard cycle SECONDS` | yes | How long each aircraft stays on screen: whole seconds, 2 to 60 (14 by default; 0.54.10: anything else is refused, as in the menu, the presets and the console) |
 | `zenithboard stats` | | Today, yesterday, the 30-day average and best, and messages per hour as a sparkline. See [Statistics](Statistics) |
 | `zenithboard stats on` · `off` · `status` | yes | Collect a sample every 15 minutes (off by default). `off` keeps the files |
 | `zenithboard stats csv` · `clear` | yes for clear | The raw samples as CSV; empty them |
@@ -67,7 +67,7 @@ Every `zenithboard` command, grouped by what you are trying to do. `zenithboard`
 | `zenithboard social on` · `off` · `status` | yes | Post the aircraft overhead as a picture of the wall (off by default). `on` tries the account first (0.53.7): a refused app password stops it, with what to do; Bluesky not reachable just now is said and sharing goes on, the posts waiting for the network. `off` keeps the account |
 | `zenithboard social post [HEX]` | | Post now, once, whatever the gap. That aircraft then counts as posted for its crossing |
 | `zenithboard social check` | yes | Try the account: open a session on Bluesky |
-| `zenithboard social remove` | yes | Forget the account, stop the service, delete its state and its map tiles |
+| `zenithboard social remove` | yes | Forget the account, stop the service, delete its state (the 30 days of history behind `rare` and `farthest`) and its map tiles. Asks you to type `remove` (0.54.9); `remove --yes` does not ask |
 | `zenithboard photos on` · `off` | yes | Aircraft photos from Planespotters. Off: the animated sky scene instead |
 | `zenithboard photos test [HEX]` | | Can this Pi reach Planespotters? One real request, and the answer |
 | `zenithboard routes on` · `off` | yes | Origin and destination, looked up by callsign. Off: no callsign leaves the Pi |
@@ -186,7 +186,7 @@ A test since 0.39.0, off by default: the settings from a browser or a phone on y
 |---|---|---|
 | `zenithboard console on` · `off` · `status` | yes for on and off | `on` makes its folders, installs its root helper (`zenithboard-console.path` and `.service`) and prints the address; `off` removes the helper and the pages stop answering at once, the password is kept. Menu: *7 Options → 4 Web console* |
 | `zenithboard console password` | yes | Choose the console's password (asked twice, 10 characters at least, never on the command line). Kept as a scrypt hash in `/etc/zenithboard/console.env` (root:zenithboard 0640). Signs every browser and phone out |
-| `zenithboard console pair` | yes | A QR code (drawn by `qrencode` when installed, dark on a white square) and its link: a phone that opens it within five minutes is signed in for 30 days. Works once |
+| `zenithboard console pair` | yes | A QR code (drawn by `qrencode` when installed, dark on a white square) and its link: a phone that opens it within five minutes is signed in for a year, as long as it opens the console once a month. Works once |
 | `zenithboard console phone-signin on` · `off` | yes for on and off | Off by default (0.40.0). On: a computer's sign-in page shows a QR code and a four-digit code; a phone already signed in to the console scans it, checks the code and says yes, and the computer is signed in without the password. Also in the console (*System → Signed in*) and the menu |
 | `zenithboard console lang [CODE]` | yes to change it | The web pages' language for every browser that has not chosen its own with the flag at the top (0.47.0): `en`, `fr`; a language not translated on this Pi is refused. Without a code: the current one and those available. Also *System → Language* in the console and *7 Options → 4 Web console → 7* in the menu |
 | `zenithboard console signout` | yes | Sign every browser and phone out now |
