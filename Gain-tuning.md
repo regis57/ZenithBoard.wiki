@@ -3,7 +3,7 @@
 The dongle's gain decides how many aircraft you hear. Too low and distant aircraft never arrive; too high and the receiver overloads, so strong nearby signals turn to mush. The sweet spot is a step or two below overload, and the only way to find it is to measure.
 
 ```bash
-zenithboard gain check
+zenithboard gain status
 ```
 
 It reads the decoder's own statistics and tells you where you are, with the time of the check on the first line — which matters, because the answer at 3 a.m. and the answer at 18:00 are different.
@@ -109,7 +109,7 @@ The shape is the one to expect: under 1 % through the night, climbing from 06:00
 | 19:30 | 5.75 % | 937,000 | Real |
 | 20:45 | 5.17 % | 860,000 | Real |
 
-**This is the trap the log exists to avoid.** The share is a fraction, and before dawn the denominator collapses: with 123,000 messages in a quarter hour instead of a million, a single airliner passing overhead is enough to push the share past 6 %. The peak signal in that very sample was −1.8 dBFS, nowhere near overload. A `gain check` run at 05:15 would have said *TOO HIGH* and a step would have been thrown away for nothing.
+**This is the trap the log exists to avoid.** The share is a fraction, and before dawn the denominator collapses: with 123,000 messages in a quarter hour instead of a million, a single airliner passing overhead is enough to push the share past 6 %. The peak signal in that very sample was −1.8 dBFS, nowhere near overload. A `gain status` run at 05:15 would have said *TOO HIGH* and a step would have been thrown away for nothing.
 
 So: **never judge the gain on a quiet hour, in either direction.** Under 1 % at 03:00 means nothing, and over 5 % at 05:00 means nothing either. Only the busy hours carry information, and the log is what lets you find them afterwards instead of guessing when they were.
 
