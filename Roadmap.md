@@ -2,9 +2,11 @@
 
 No dates except those the sky sets (a monthly summary, a month of lists). ZenithBoard is a spare-time project and any other date would be a fiction. What this page promises is an order.
 
-**Where it stands (30 October 2026): 0.99.6, the release candidate for 1.0.** Features are frozen since 25 October 2026, 13:42 (the owner); only fixes ship until 1.0 (0.99.1 to 0.99.5), and they do not move the date. On 30 October the owner let two features in, AirNav Radar and Telegram messages (0.99.6), and started the month again: **30 days from the reference Pi's update to 0.99.6**, 29 November 2026 if it is updated on 30 October. So this page reads, in order: what 1.0 still takes; what is watched on the Pi meanwhile; what was asked during the freeze (*Waiting for 1.1*); what comes after 1.0; what is done; what will not be done.
+**Where it stands (14 November 2026): 1.0.0 is out.** The owner closed the release candidate that day, fourteen days into its last month hands-off (*assumé*), the fresh install on a blank card redone during it; the same code as 0.99.26. The freeze of 25 October 2026 is over. So this page reads, in order: **the lots after 1.0**, what is being built now; what waits, item by item; what 1.0 took, kept as the record of the release candidate; what is not planned, and why.
 
 ## What 1.0 takes
+
+**Kept as the record of the release candidate.** 1.0.0 was published on 14 November 2026 at the owner's word, before the date below: the fresh install on a blank card done, the month hands-off stopped at fourteen days, the fixed address still never applied. What follows is as it stood during the candidate.
 
 1.0 means *validated on real hardware, no caveats in [Project status](Project-status)* ([Release process](Release-process)). The state of it on **26 October 2026**, the release candidate **0.99.0** running on the reference Pi since 25 October, 13:51 CET:
 
@@ -85,6 +87,20 @@ Two items of *After 1.0* are to be built from what the reference Pi measures, no
 * **Memory, the same paste:** 496 MB of 905 MB available with the five networks, Bluesky, Telegram, Tailscale and graphs1090 (409 MB in use; the Bluesky service the largest, 93 MB, peak 129 MB): the figure the two networks of *Waiting for 1.1* are to be measured against.
 
 **If the figures never come** (the Pi was off, statistics were switched off), the two items stay in *After 1.0* as they are. Nothing is built on a guess.
+
+## The lots after 1.0
+
+The order in which what waits below would be built once 1.0 is out (drawn up on 14 November 2026 at the owner's request: *be ready to add features of value*). Each feature is a minor version, so a lot is a release. The owner took it the same day (*on passe à la 1.1, lot par lot*), with the airline names moved into lot 1, and agreed to what is put off after the lots and to what is not planned.
+
+| Lot | What | Why there |
+|---|---|---|
+| **0. The base** (1.1, first) | One table of rules for every value; one unit-conversion module per language; one window helper for the statistics; one *saved on change* state helper for the two posting services; the page-error smoke test; the dead code and the old command names removed | Every lot after it adds settings, units or state. The checks exist in two or three copies that already disagree, the units in five; the two wrong readings of `/stats` came from windows worked out in several places. Built once here, not paid at each feature |
+| **1. Sharing and the wall, the visible gains** (1.1) | **Airline names for callsigns without a route** (the reading of 14 November: forty prefixes, JFA on 31 aircraft); the heading by default in the posts and messages; aircraft never to post; the closest distance in the Telegram messages | Seen every day, small, no new outside service but adsbdb, already asked for the routes. The distance needs lot 0's state helper |
+| **2. The wall and the receiver's health** (1.2) | The emergency squawk banner on the wall; the alert when the message rate falls against the week before | The data is already there (the squawks heard, thirty days of statistics). Nothing tells today of an antenna or a dongle going weak |
+| **3. Measured first** (1.3) | The watch list of remarkable aircraft | Worth it only if the antenna hears enough of the list: counted before it is built |
+| **4. The networks** (1.4) | adsb.lol and OpenSky; the *Networks* block on `/stats` | The least value for the most risk: two more services, installers never run on the reference Pi, terms to read. Memory is not the obstacle (496 MB of 905 MB available on 14 November) |
+
+**After these lots**, each alone: a setting without a restart (a change of the wall's design); HTTPS for the console; coverage by direction. **Slipped in when their file is open**: the places index, the console's refusal with its reason, Arabic's chips, the root boundary's test.
 
 ## Waiting for 1.1
 
